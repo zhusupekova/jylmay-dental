@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --c-mint: #9fdcc3;
+  --c-mint-2: #8bd2b5;
+  --c-green: #2f7a60;
+  --c-coral-bg: #fdebe4;
+  --c-coral: #e59a85;
+  --c-coral-ink: #9c3a22;
+  --hdr: 72px;
+  --padx: clamp(24px, 6vw, 96px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background: #eef5f8;
+  color: #1d1f1d;
+}
+
+.font-serif-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-mono-hud {
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ECG heartbeat scrolling animation */
+@keyframes ecg-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ecg {
+  animation: ecg-scroll 4.5s linear infinite;
+}
+
+@keyframes ecg-calm {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes mouse-wheel-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+.animate-wheel-cue {
+  animation: mouse-wheel-cue 1.5s ease-in infinite;
+}
+
+@keyframes peek-bounce {
+  0%, 70%, 100% {
+    transform: translateY(0);
+  }
+  82% {
+    transform: translateY(-7px);
+  }
+  92% {
+    transform: translateY(0);
+  }
+}
+
+.animate-peek-hint {
+  animation: peek-bounce 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ecg,
+  .animate-wheel-cue,
+  .animate-peek-hint {
+    animation: none !important;
+  }
+}
